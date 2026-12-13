@@ -1,0 +1,19 @@
+from pygame import *
+init()
+
+back = (200, 255, 255)
+win_h = 800
+win_w = 600
+FPS = 60
+game = True
+
+window = display.set_mode((win_h,win_w))
+window.fill(back)
+clock = time.Clock()
+
+while game:
+    for i in event.get():
+        if i.type == QUIT:
+            game = False
+    display.update()
+    clock.tick(FPS)
