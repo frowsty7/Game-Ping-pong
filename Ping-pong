@@ -40,6 +40,9 @@ win_height = 500
 window = display.set_mode((win_width, win_height))
 window.fill(back)
 
+lost_l = 0
+lost_r = 0
+amount = 0
 
 #флаги, отвечающие за состояние игры
 game = True
@@ -68,9 +71,11 @@ while game:
     for e in event.get():
         if e.type == QUIT:
             game = False
-  
+
     if finish != True:
         window.fill(back)
+        score_text = font.render(f'Пропущенно:left {lost_l}, right {lost_r}                    Отбито: {amount}', True, (0,0,0))
+        window.blit(score_text,(10,10))
         racket1.update_l()
         racket2.update_r()
         ball.rect.x += speed_x
@@ -79,7 +84,7 @@ while game:
 
         if sprite.collide_rect(racket1, ball) or sprite.collide_rect(racket2, ball):
             speed_x *= -1
-            speed_y *= 1
+            amount += 1
       
         #если мяч достигает границ экрана, меняем направление его движения
         if ball.rect.y > win_height-50 or ball.rect.y < 0:
@@ -88,16 +93,25 @@ while game:
 
         #если мяч улетел дальше ракетки, выводим условие проигрыша для первого игрока
         if ball.rect.x < 0:
-            finish = True
-            window.blit(lose1, (200, 200))
-            game_over = True
-
+            if lost_l >= 2:
+                finish = True
+                window.blit(lose1, (200, 200))
+                game_over = True
+            else:
+                lost_l += 1
+                ball.rect.x = win_width // 2
+                ball.rect.y = win_height // 2
 
         #если мяч улетел дальше ракетки, выводим условие проигрыша для второго игрока
         if ball.rect.x > win_width:
-            finish = True
-            window.blit(lose2, (200, 200))
-            game_over = True
+            if lost_r >= 2:
+                finish = True
+                window.blit(lose2, (200, 200))
+                game_over = True
+            else:
+                lost_r += 1
+                ball.rect.x = win_width // 2
+                ball.rect.y = win_height // 2
 
 
         racket1.reset()
